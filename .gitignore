@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Segredos: nunca envie chaves para o GitHub
+.env
+
+# Dados e modelos gerados localmente (cada README explica como recriar)
+**/dados/
+**/modelos/
+*.db
+*.joblib
+

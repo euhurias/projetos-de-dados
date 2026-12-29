@@ -1,0 +1,193 @@
+[
+  {
+    "referencia": "2026-07-01T23:00:00",
+    "acao": "PROMOVER",
+    "motivo": "ainda não existe nenhum modelo",
+    "desafiante": 3.26,
+    "ingenuo": 5.386,
+    "versao": 1
+  },
+  {
+    "referencia": "2026-07-08T23:00:00",
+    "acao": "MANTER",
+    "motivo": "erro de 2.60% está dentro do limite de 4.24%",
+    "versao": 1
+  },
+  {
+    "referencia": "2026-07-15T23:00:00",
+    "acao": "MANTER",
+    "motivo": "erro de 2.61% está dentro do limite de 4.24%",
+    "versao": 1
+  },
+  {
+    "referencia": "2026-07-22T23:00:00",
+    "acao": "MANTER",
+    "motivo": "erro de 2.53% está dentro do limite de 4.24%",
+    "versao": 1
+  },
+  {
+    "referencia": "2026-07-29T23:00:00",
+    "acao": "MANTER",
+    "motivo": "erro de 2.23% está dentro do limite de 4.24%",
+    "versao": 1
+  },
+  {
+    "referencia": "2026-08-05T23:00:00",
+    "acao": "REJEITAR",
+    "motivo": "modelo tem 62 dias",
+    "desafiante": 2.318,
+    "ingenuo": 3.739,
+    "campeao": 2.338,
+    "versao": 1
+  },
+  {
+    "referencia": "2026-08-12T23:00:00",
+    "acao": "REJEITAR",
+    "motivo": "modelo tem 69 dias",
+    "desafiante": 2.564,
+    "ingenuo": 3.981,
+    "campeao": 2.389,
+    "versao": 1
+  },
+  {
+    "referencia": "2026-08-19T23:00:00",
+    "acao": "REJEITAR",
+    "motivo": "modelo tem 76 dias",
+    "desafiante": 2.536,
+    "ingenuo": 3.525,
+    "campeao": 2.331,
+    "versao": 1
+  },
+  {
+    "referencia": "2026-08-26T23:00:00",
+    "acao": "REJEITAR",
+    "motivo": "modelo tem 83 dias",
+    "desafiante": 2.338,
+    "ingenuo": 3.014,
+    "campeao": 2.381,
+    "versao": 1
+  },
+  {
+    "referencia": "2026-09-02T23:00:00",
+    "acao": "PROMOVER",
+    "motivo": "modelo tem 90 dias",
+    "desafiante": 2.7,
+    "ingenuo": 3.612,
+    "campeao": 2.867,
+    "versao": 2
+  },
+  {
+    "referencia": "2026-09-09T23:00:00",
+    "acao": "PROMOVER",
+    "motivo": "erro subiu para 4.32% (limite 3.51%)",
+    "desafiante": 3.026,
+    "ingenuo": 4.443,
+    "campeao": 3.132,
+    "versao": 3
+  },
+  {
+    "referencia": "2026-09-16T23:00:00",
+    "acao": "MANTER",
+    "motivo": "erro de 2.71% está dentro do limite de 3.93%",
+    "versao": 3
+  },
+  {
+    "referencia": "2026-09-23T23:00:00",
+    "acao": "MANTER",
+    "motivo": "erro de 3.29% está dentro do limite de 3.93%",
+    "versao": 3
+  },
+  {
+    "referencia": "2026-09-30T23:00:00",
+    "acao": "PROMOVER",
+    "motivo": "erro subiu para 4.36% (limite 3.93%)",
+    "desafiante": 3.267,
+    "ingenuo": 5.107,
+    "campeao": 3.682,
+    "versao": 4
+  },
+  {
+    "referencia": "2026-10-07T23:00:00",
+    "acao": "MANTER",
+    "motivo": "erro de 2.79% está dentro do limite de 4.25%",
+    "versao": 4
+  },
+  {
+    "referencia": "2026-10-14T23:00:00",
+    "acao": "PROMOVER",
+    "motivo": "erro subiu para 4.44% (limite 4.25%)",
+    "desafiante": 3.016,
+    "ingenuo": 4.243,
+    "campeao": 3.451,
+    "versao": 5
+  },
+  {
+    "referencia": "2026-10-21T23:00:00",
+    "acao": "MANTER",
+    "motivo": "erro de 2.91% está dentro do limite de 3.92%",
+    "versao": 5
+  },
+  {
+    "referencia": "2026-10-28T23:00:00",
+    "acao": "MANTER",
+    "motivo": "erro de 3.61% está dentro do limite de 3.92%",
+    "versao": 5
+  },
+  {
+    "referencia": "2026-11-04T23:00:00",
+    "acao": "MANTER",
+    "motivo": "erro de 3.84% está dentro do limite de 3.92%",
+    "versao": 5
+  },
+  {
+    "referencia": "2026-11-11T23:00:00",
+    "acao": "PROMOVER",
+    "motivo": "erro subiu para 4.04% (limite 3.92%)",
+    "desafiante": 3.195,
+    "ingenuo": 4.889,
+    "campeao": 3.6,
+    "versao": 6
+  },
+  {
+    "referencia": "2026-11-18T23:00:00",
+    "acao": "MANTER",
+    "motivo": "erro de 3.36% está dentro do limite de 4.15%",
+    "versao": 6
+  },
+  {
+    "referencia": "2026-11-25T23:00:00",
+    "acao": "MANTER",
+    "motivo": "erro de 3.99% está dentro do limite de 4.15%",
+    "versao": 6
+  },
+  {
+    "referencia": "2026-12-02T23:00:00",
+    "acao": "MANTER",
+    "motivo": "erro de 3.93% está dentro do limite de 4.15%",
+    "versao": 6
+  },
+  {
+    "referencia": "2026-12-09T23:00:00",
+    "acao": "MANTER",
+    "motivo": "erro de 3.95% está dentro do limite de 4.15%",
+    "versao": 6
+  },
+  {
+    "referencia": "2026-12-16T23:00:00",
+    "acao": "PROMOVER",
+    "motivo": "erro subiu para 4.35% (limite 4.15%)",
+    "desafiante": 3.753,
+    "ingenuo": 5.198,
+    "campeao": 4.057,
+    "versao": 7
+  },
+  {
+    "referencia": "2026-12-23T23:00:00",
+    "acao": "PROMOVER",
+    "motivo": "erro subiu para 4.95% (limite 4.88%)",
+    "desafiante": 3.754,
+    "ingenuo": 4.76,
+    "campeao": 4.033,
+    "versao": 8
+  }
+]

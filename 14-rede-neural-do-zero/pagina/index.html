@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desenhe um dígito</title>
+<style>
+  :root { --fundo:#f9f9f9; --papel:#fff; --texto:#191919; --suave:#666; --linha:#c2c2c2; --barra:#b6d5f8; --cor:#257de0; }
+  @media (prefers-color-scheme: dark) { :root { --fundo:#0b0b0b; --papel:#191919; --texto:#efefef; --suave:#9c9c9c; --linha:#474747; --barra:#1757ac; --cor:#338ced; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 16px; background: var(--fundo); color: var(--texto); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 680px; margin: auto; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  p { color: var(--suave); margin: 0 0 24px; }
+  .area { display: flex; flex-wrap: wrap; gap: 32px; }
+  canvas { background: #fff; border: 1px solid var(--linha); border-radius: 8px; touch-action: none; cursor: crosshair; width: 280px; height: 280px; }
+  button { display: block; margin-top: 12px; width: 280px; padding: 10px; font: inherit; color: var(--texto); background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--cor); outline-offset: 2px; }
+  .saida { flex: 1; min-width: 240px; }
+  #resposta { font-size: 20px; min-height: 32px; margin-bottom: 12px; }
+  .digito { display: grid; grid-template-columns: 16px 1fr 44px; gap: 8px; align-items: center; height: 26px; font-variant-numeric: tabular-nums; }
+  .trilho { height: 12px; }
+  .barra { height: 100%; width: 0; border-radius: 0 4px 4px 0; background: var(--barra); }
+  .maior .barra { background: var(--cor); }
+  .digito span:last-child { text-align: right; color: var(--suave); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Desenhe um dígito de 0 a 9</h1>
+  <p>A rede treinada em <code>treinar.py</code> roda aqui no navegador. Nada é enviado.</p>
+  <div class="area">
+    <div>
+      <canvas id="quadro" width="280" height="280" aria-label="Área para desenhar um dígito"></canvas>
+      <button id="limpar">Limpar</button>
+    </div>
+    <div class="saida">
+      <div id="resposta" role="status">Desenhe para começar</div>
+      <div id="barras"></div>
+    </div>
+  </div>
+</main>
+<script src="pesos.js"></script>
+<script>
+const quadro = document.getElementById("quadro"), tinta = quadro.getContext("2d", { willReadFrequently: true });
+const resposta = document.getElementById("resposta"), barras = document.getElementById("barras");
+for (let d = 0; d < 10; d++) barras.insertAdjacentHTML("beforeend", `<div class="digito"><span>${d}</span><div class="trilho"><div class="barra"></div></div><span>–</span></div>`);
+
+const rede = CAMADAS.map(c => ({
+  forma: c.forma, vieses: c.vieses,
+  pesos: Float32Array.from(new Int8Array(Uint8Array.from(atob(c.pesos), l => l.charCodeAt(0)).buffer), v => v * c.escala),
+}));
+
+// A mesma conta de rede.py: multiplica, soma, ReLU e, no fim, softmax.
+function prever(x) {
+  rede.forEach((camada, n) => {
+    const [entradas, saidas] = camada.forma, z = Float32Array.from(camada.vieses);
+    for (let i = 0; i < entradas; i++) if (x[i]) for (let j = 0; j < saidas; j++) z[j] += x[i] * camada.pesos[i * saidas + j];
+    x = n < rede.length - 1 ? z.map(v => Math.max(v, 0)) : z;
+  });
+  const maior = Math.max(...x), exp = Array.from(x, v => Math.exp(v - maior)), soma = exp.reduce((a, b) => a + b);
+  return exp.map(v => v / soma);
+}
+
+// Deixa o desenho como no MNIST: cabe em 20x20 e o centro de massa fica no meio de 28x28.
+function preparar() {
+  const { data } = tinta.getImageData(0, 0, 280, 280);
+  let x0 = 280, y0 = 280, x1 = -1, y1 = -1, massa = 0, mx = 0, my = 0;
+  for (let y = 0; y < 280; y++) for (let x = 0; x < 280; x++) {
+    const a = data[4 * (y * 280 + x) + 3];
+    if (a) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); massa += a; mx += a * x; my += a * y; }
+  }
+  if (x1 < 0) return null;
+  const escala = 20 / Math.max(x1 - x0 + 1, y1 - y0 + 1), menor = new OffscreenCanvas(28, 28), t = menor.getContext("2d");
+  t.imageSmoothingQuality = "high";
+  t.drawImage(quadro, x0, y0, x1 - x0 + 1, y1 - y0 + 1, 14 - (mx / massa - x0) * escala, 14 - (my / massa - y0) * escala, (x1 - x0 + 1) * escala, (y1 - y0 + 1) * escala);
+  const pixels = t.getImageData(0, 0, 28, 28).data;
+  return Float32Array.from({ length: 784 }, (_, i) => pixels[4 * i + 3] / 255);
+}
+
+function mostrar() {
+  const x = preparar(), chances = x ? prever(x) : null, maior = chances ? chances.indexOf(Math.max(...chances)) : -1;
+  resposta.innerHTML = !chances ? "Desenhe para começar" : chances[maior] < 0.6 ? `Em dúvida: talvez seja <b>${maior}</b>` : `É um <b>${maior}</b>`;
+  [...barras.children].forEach((linha, d) => {
+    linha.classList.toggle("maior", d === maior);
+    linha.querySelector(".barra").style.width = chances ? `${100 * chances[d]}%` : 0;
+    linha.lastElementChild.textContent = chances ? `${Math.round(100 * chances[d])}%` : "–";
+  });
+}
+
+let anterior = null;
+const ponto = e => { const r = quadro.getBoundingClientRect(); return [(e.clientX - r.left) * 280 / r.width, (e.clientY - r.top) * 280 / r.height]; };
+quadro.addEventListener("pointerdown", e => { quadro.setPointerCapture(e.pointerId); anterior = ponto(e); riscar(anterior); });
+quadro.addEventListener("pointermove", e => { if (anterior) riscar(ponto(e)); });
+for (const fim of ["pointerup", "pointercancel"]) quadro.addEventListener(fim, () => { anterior = null; });
+function riscar(p) {
+  Object.assign(tinta, { lineWidth: 22, lineCap: "round", strokeStyle: "#191919" });
+  tinta.beginPath(); tinta.moveTo(...anterior); tinta.lineTo(...p); tinta.stroke();
+  anterior = p; mostrar();
+}
+document.getElementById("limpar").addEventListener("click", () => { tinta.clearRect(0, 0, 280, 280); mostrar(); });
+</script>
+</body>
+</html>

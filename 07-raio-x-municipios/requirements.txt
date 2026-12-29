@@ -1,0 +1,6 @@
+pandas>=2.2
+numpy>=2
+scikit-learn>=1.5
+matplotlib>=3.9
+requests>=2.32
+pytest>=8

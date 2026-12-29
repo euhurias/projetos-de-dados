@@ -1,0 +1,6 @@
+metodo,efeito,baixo,alto,erro
+Diferença simples,-8497.5,-9467.4,-7442.9,-10291.9
+Regressão linear,1066.4,-14.0,2252.7,-728.0
+Pareamento,1869.1,90.0,3243.5,74.8
+Ponderação (IPW),1499.1,166.5,2781.1,-295.2
+Duplamente robusto,1514.4,136.6,2762.1,-279.9

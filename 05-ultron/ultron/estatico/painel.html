@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ULTRON · Carga elétrica do Brasil</title>
+<style>
+  :root { color-scheme: light dark; --fundo:#f6f6f6; --cartao:#fff; --texto:#191919; --suave:#666; --grade:#e4e4e4; --real:#257de0; --previsto:#f47230; }
+  @media (prefers-color-scheme: dark) { :root { --fundo:#111; --cartao:#191919; --texto:#efefef; --suave:#9c9c9c; --grade:#333; --real:#338ced; --previsto:#e76624; } }
+  body { margin:0; background:var(--fundo); color:var(--texto); font:16px/1.5 system-ui,sans-serif; }
+  main { max-width:960px; margin:auto; padding:32px 16px; }
+  h1 { margin:0; font-size:28px; letter-spacing:.06em; } h2 { margin:0 0 8px; font-size:17px; }
+  .suave { color:var(--suave); margin:0; font-size:14px; }
+  section { background:var(--cartao); border-radius:12px; padding:20px; margin-top:16px; }
+  select { font:inherit; padding:6px 10px; margin-top:16px; }
+  .numeros { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+  .numeros section b { font-size:28px; font-weight:600; display:block; }
+  .legenda { display:flex; gap:20px; font-size:14px; } .legenda i { display:inline-block; width:16px; height:2px; vertical-align:middle; margin-right:6px; }
+  .grafico { position:relative; margin-top:8px; min-height:120px; }
+  svg { width:100%; display:block; touch-action:pan-y; } svg text { fill:var(--suave); font-size:12px; }
+  .grade { stroke:var(--grade); } .guia { stroke:var(--suave); }
+  .linha { fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke; }
+  .dica { position:absolute; top:8px; pointer-events:none; background:var(--cartao); border:1px solid var(--grade); border-radius:8px; padding:6px 10px; font-size:13px; white-space:nowrap; }
+  .dica i { display:inline-block; width:12px; height:2px; margin-right:6px; vertical-align:middle; }
+  .rolagem { overflow:auto; max-height:320px; } table { border-collapse:collapse; width:100%; font-size:14px; }
+  th,td { text-align:left; padding:6px 14px 6px 0; border-bottom:1px solid var(--grade); vertical-align:top; font-variant-numeric:tabular-nums; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ULTRON</h1>
+  <p class="suave" id="situacao" role="status">Carregando…</p>
+  <select id="subsistema" aria-label="Subsistema">
+    <option value="SE">Sudeste/Centro-Oeste</option><option value="S">Sul</option>
+    <option value="NE">Nordeste</option><option value="N">Norte</option>
+  </select>
+  <div class="numeros">
+    <section><span class="suave">Pico previsto (próximas 24 h)</span><b id="pico">–</b><span class="suave" id="hora-pico"></span></section>
+    <section><span class="suave">Erro médio nos últimos 7 dias</span><b id="erro">–</b><span class="suave">neste subsistema</span></section>
+    <section><span class="suave">Modelo no comando</span><b id="versao">–</b><span class="suave" id="referencia"></span></section>
+  </div>
+  <section>
+    <h2>Carga horária: 7 dias observados e 24 horas previstas</h2>
+    <div class="legenda"><span><i style="background:var(--real)"></i>Real</span><span><i style="background:var(--previsto)"></i>Previsto 24 h antes</span></div>
+    <div class="grafico" id="grafico"></div>
+    <details><summary>Ver tabela</summary><div class="rolagem"><table><thead><tr><th>Hora</th><th>Real (MWmed)</th><th>Previsto (MWmed)</th></tr></thead><tbody id="tabela"></tbody></table></div></details>
+  </section>
+  <section>
+    <h2>Diário de decisões</h2>
+    <div class="rolagem"><table><thead><tr><th>Dados até</th><th>Decisão</th><th>Motivo</th><th>Erros comparados</th></tr></thead><tbody id="decisoes"></tbody></table></div>
+  </section>
+  <p class="suave" style="margin-top:16px">Dados: Operador Nacional do Sistema Elétrico (ONS), Curva de Carga Horária.</p>
+</main>
+<script src="/estatico/grafico.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  const mw = v => v === null ? "–" : v.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
+  const pct = v => v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+  const quando = t => `${t.slice(8, 10)}/${t.slice(5, 7)}/${t.slice(0, 4)} ${t.slice(11, 16)}`;
+  const buscar = async url => {
+    const r = await fetch(url), corpo = await r.json();
+    if (!r.ok) throw new Error(corpo.detail);
+    return corpo;
+  };
+  const preencher = (corpo, linhas) => corpo.replaceChildren(...linhas.map(celulas => {
+    const tr = document.createElement("tr");
+    for (const c of celulas) tr.appendChild(document.createElement("td")).textContent = c;
+    return tr;
+  }));
+  async function carregar() {
+    const sub = $("subsistema").value;
+    try {
+      const [saude, prev, hist, dec] = await Promise.all([
+        buscar("/api/saude"), buscar(`/api/previsao?subsistema=${sub}`), buscar(`/api/historico?subsistema=${sub}`), buscar("/api/decisoes")]);
+      if (sub !== $("subsistema").value) return; // o usuário já trocou de região
+      $("situacao").textContent = `Dados do ONS até ${quando(saude.ultimo_dado)}` + (saude.erro ? ` · Atenção: ${saude.erro}` : "");
+      const pico = prev.horas.reduce((a, b) => b.mw > a.mw ? b : a);
+      $("pico").textContent = `${mw(pico.mw)} MW`; $("hora-pico").textContent = quando(pico.instante);
+      const validas = hist.horas.filter(h => h.real !== null);
+      $("erro").textContent = pct(100 * validas.reduce((s, h) => s + Math.abs(h.previsto - h.real) / h.real, 0) / validas.length);
+      $("versao").textContent = `v${saude.versao}`; $("referencia").textContent = `erro médio na aprovação: ${pct(saude.erro_referencia)}`;
+      const real = [...hist.horas.map(h => [h.instante, h.real]), ...prev.horas.map(h => [h.instante, null])];
+      const previsto = [...hist.horas.map(h => [h.instante, h.previsto]), ...prev.horas.map(h => [h.instante, h.mw])];
+      $("grafico").replaceChildren();
+      desenharGrafico($("grafico"), [{ nome: "Real", cor: "var(--real)", pontos: real }, { nome: "Previsto", cor: "var(--previsto)", pontos: previsto }], "MW", 0);
+      preencher($("tabela"), real.map((r, i) => [quando(r[0]), mw(r[1]), mw(previsto[i][1])]).reverse());
+      const nomes = { desafiante: "novo", campeao: "atual", ingenuo: "repetir semana passada" };
+      preencher($("decisoes"), dec.map(d => [quando(d.referencia), d.acao, d.motivo,
+        Object.entries(nomes).filter(([k]) => k in d.detalhes).map(([k, n]) => `${n}: ${pct(d.detalhes[k])}`).join(" · ") || "–"]));
+    } catch (e) {
+      $("situacao").textContent = e.message;
+      setTimeout(carregar, 5000);
+    }
+  }
+  $("subsistema").addEventListener("change", carregar);
+  carregar();
+</script>
+</body>
+</html>

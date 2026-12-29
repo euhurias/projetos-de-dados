@@ -1,0 +1,131 @@
+{
+  "aleatoria": {
+    "sentencas": 10392,
+    "f1_medio": 0.8883,
+    "desvio": 0.008,
+    "por_tipo": {
+      "JURISPRUDENCIA": {
+        "precisao": 0.893,
+        "recall": 0.83,
+        "f1": 0.86,
+        "exemplos": 1496
+      },
+      "LEGISLACAO": {
+        "precisao": 0.892,
+        "recall": 0.853,
+        "f1": 0.872,
+        "exemplos": 2695
+      },
+      "LOCAL": {
+        "precisao": 0.851,
+        "recall": 0.769,
+        "f1": 0.808,
+        "exemplos": 767
+      },
+      "ORGANIZACAO": {
+        "precisao": 0.903,
+        "recall": 0.871,
+        "f1": 0.887,
+        "exemplos": 3462
+      },
+      "PESSOA": {
+        "precisao": 0.949,
+        "recall": 0.906,
+        "f1": 0.927,
+        "exemplos": 2068
+      },
+      "TEMPO": {
+        "precisao": 0.951,
+        "recall": 0.908,
+        "f1": 0.929,
+        "exemplos": 1760
+      }
+    }
+  },
+  "sem_repetidas": {
+    "sentencas": 8137,
+    "f1_medio": 0.8785,
+    "desvio": 0.0121,
+    "por_tipo": {
+      "JURISPRUDENCIA": {
+        "precisao": 0.878,
+        "recall": 0.814,
+        "f1": 0.845,
+        "exemplos": 1393
+      },
+      "LEGISLACAO": {
+        "precisao": 0.874,
+        "recall": 0.83,
+        "f1": 0.852,
+        "exemplos": 2368
+      },
+      "LOCAL": {
+        "precisao": 0.852,
+        "recall": 0.769,
+        "f1": 0.808,
+        "exemplos": 702
+      },
+      "ORGANIZACAO": {
+        "precisao": 0.899,
+        "recall": 0.863,
+        "f1": 0.881,
+        "exemplos": 3050
+      },
+      "PESSOA": {
+        "precisao": 0.944,
+        "recall": 0.895,
+        "f1": 0.919,
+        "exemplos": 1806
+      },
+      "TEMPO": {
+        "precisao": 0.95,
+        "recall": 0.904,
+        "f1": 0.927,
+        "exemplos": 1565
+      }
+    }
+  },
+  "por_blocos": {
+    "sentencas": 8137,
+    "f1_medio": 0.7854,
+    "desvio": 0.0344,
+    "por_tipo": {
+      "JURISPRUDENCIA": {
+        "precisao": 0.801,
+        "recall": 0.617,
+        "f1": 0.697,
+        "exemplos": 1393
+      },
+      "LEGISLACAO": {
+        "precisao": 0.791,
+        "recall": 0.729,
+        "f1": 0.759,
+        "exemplos": 2368
+      },
+      "LOCAL": {
+        "precisao": 0.775,
+        "recall": 0.588,
+        "f1": 0.669,
+        "exemplos": 702
+      },
+      "ORGANIZACAO": {
+        "precisao": 0.85,
+        "recall": 0.732,
+        "f1": 0.786,
+        "exemplos": 3050
+      },
+      "PESSOA": {
+        "precisao": 0.895,
+        "recall": 0.78,
+        "f1": 0.833,
+        "exemplos": 1806
+      },
+      "TEMPO": {
+        "precisao": 0.914,
+        "recall": 0.843,
+        "f1": 0.877,
+        "exemplos": 1565
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leitor jurídico</title>
+<link rel="stylesheet" href="/estatico/estilo.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Leitor jurídico</h1>
+    <p>Envie um PDF e receba as pessoas, organizações, leis e decisões citadas, com um relatório.</p>
+  </header>
+
+  <form id="formulario" class="cartao">
+    <label class="soltar" id="soltar">
+      <input type="file" id="arquivo" accept="application/pdf,.pdf" required>
+      <b id="nome-arquivo">Escolha ou arraste um PDF</b>
+      <span class="suave">Com texto selecionável, até 15 MB e 200 páginas. O arquivo não fica salvo.</span>
+    </label>
+    <div class="acoes">
+      <label>Tipo de documento
+        <select id="dominio">
+          <option value="judicial">Judicial (decisão, acórdão, lei)</option>
+          <option value="legislativo">Legislativo (projeto de lei)</option>
+        </select>
+      </label>
+      <button id="enviar">Analisar PDF</button>
+    </div>
+    <p id="mensagem" role="status"></p>
+  </form>
+
+  <div id="resultado" hidden>
+    <section class="cartao">
+      <div class="titulo"><h2>Relatório</h2>
+        <span class="nao-imprimir"><button type="button" class="leve" id="csv">Baixar CSV</button>
+        <button type="button" class="leve" id="json">Baixar JSON</button>
+        <button type="button" class="leve" id="imprimir">Imprimir</button></span></div>
+      <div id="resumo"></div>
+      <p class="suave" id="qualidade"></p>
+    </section>
+    <section class="cartao"><h2>Entidades diferentes por tipo</h2><div id="barras"></div></section>
+    <section class="cartao" id="secao-padroes"><h2>Processos, valores e datas</h2><ul id="padroes"></ul></section>
+    <section class="cartao">
+      <div class="titulo"><h2>Entidades encontradas</h2>
+        <label class="nao-imprimir">Mostrar <select id="filtro"></select></label></div>
+      <div class="rolagem"><table><thead><tr><th>Entidade</th><th>Tipo</th><th>Menções</th><th>Páginas</th><th>Confiança</th></tr></thead><tbody id="entidades"></tbody></table></div>
+    </section>
+    <section class="cartao" id="secao-relacoes"><h2>Aparecem juntas na mesma frase</h2>
+      <div class="rolagem"><table><thead><tr><th>Entidade</th><th>Entidade</th><th>Vezes</th></tr></thead><tbody id="relacoes"></tbody></table></div></section>
+    <section class="cartao"><h2>Texto com as entidades marcadas</h2><div class="legenda" id="legenda"></div><div id="texto"></div></section>
+  </div>
+</main>
+<script src="/estatico/app.js"></script>
+</body>
+</html>

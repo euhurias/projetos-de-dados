@@ -1,0 +1,29 @@
+name: Testes
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        projeto:
+          - 03-detector-fraudes
+          - 05-ultron
+          - 06-leitor-juridico
+          - 07-raio-x-municipios
+          - 13-efeito-causal
+          - 14-rede-neural-do-zero
+    defaults:
+      run:
+        working-directory: ${{ matrix.projeto }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pytest && if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+      - run: python -m pytest -q
